@@ -1,5 +1,6 @@
 # game/raycaster.py
 import math
+from game.constants import FOV
 
 
 class Raycaster:

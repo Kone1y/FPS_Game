@@ -49,43 +49,12 @@ class Renderer:
 
             pygame.draw.line(self.screen, color, (x, draw_start), (x, draw_end))
 
-        # 绘制敌人（按距离排序，远到近）
-        self._render_enemies(enemies, player_angle, z_buffer)
-
         # 绘制准星
         cx, cy = SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2
         half = CROSSHAIR_SIZE // 2
         pygame.draw.line(self.screen, CROSSHAIR_COLOR, (cx - half, cy), (cx + half, cy), 2)
         pygame.draw.line(self.screen, CROSSHAIR_COLOR, (cx, cy - half), (cx, cy + half), 2)
         pygame.draw.circle(self.screen, CROSSHAIR_COLOR, (cx, cy), 2)
-
-    def _render_enemies(self, enemies, player_angle, z_buffer):
-        sprite_list = []
-        for enemy in enemies:
-            dx = enemy.x - player_angle
-            dy = enemy.y - player_angle
-            # 注意：这里实际需要 player 的 x, y，不是 angle
-            # 将通过 game 对象获取
-            pass
-
-        # 按距离从远到近排序后绘制（先绘制远的，近的覆盖远的）
-        sprite_list.sort(key=lambda s: s[0], reverse=True)
-
-        for dist, sx, size, enemy in sprite_list:
-            top = self.half_height - size // 2
-            visible = False
-            for check_x in range(max(0, sx - size // 2), min(SCREEN_WIDTH, sx + size // 2)):
-                if z_buffer[check_x] > dist:
-                    visible = True
-                    break
-
-            if visible:
-                rect = pygame.Rect(sx - size // 2, top, size, size)
-                pygame.draw.rect(self.screen, enemy.color, rect)
-                eye_y = top + size // 3
-                eye_size = max(2, size // 6)
-                pygame.draw.circle(self.screen, WHITE, (sx - size // 4, eye_y), eye_size)
-                pygame.draw.circle(self.screen, WHITE, (sx + size // 4, eye_y), eye_size)
 
     def render_enemies(self, enemies, player_x, player_y, player_angle):
         z_buffer = self.z_buffer
