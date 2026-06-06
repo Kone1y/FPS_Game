@@ -53,7 +53,7 @@ def main():
         # 鼠标视角旋转
         if mouse_captured:
             dx, dy = pygame.mouse.get_rel()
-            game.player.rotate(-dx * 0.003)
+            game.player.rotate(dx * 0.003)
 
         # WASD 移动
         if game.state == Game.PLAYING:
